@@ -11,7 +11,7 @@ const SERVER_CARD_URL = "https://xquik.com/.well-known/mcp/server-card.json";
 const SERVER_CARD_FIELDS = {
   $schema: "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   name: "com.xquik/mcp",
-  title: "Xquik MCP Server",
+  title: "X (Twitter) MCP Server by Xquik",
   description:
     "Xquik is the world's fastest and cheapest X (Twitter) data API with the most complete X data.",
   websiteUrl: "https://docs.xquik.com/mcp/overview",
