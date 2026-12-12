@@ -40,11 +40,12 @@ Next, read the [Twitter API quickstart](https://docs.xquik.com/x-api-quickstart)
 | Export followers | [Follower Export Guide](https://docs.xquik.com/guides/follower-export-crm) |
 | Choose an SDK | [SDK directory](profile/README.md#twitter-api-sdks) |
 | Connect an AI agent | [Agent integrations](profile/README.md#agent-and-workflow-integrations) |
+| Report an issue through REST or MCP | [Create a support ticket](SUPPORT.md#create-a-support-ticket) |
 
 ## Project policies
 
 - [Security reports](SECURITY.md)
-- [Support issues](SUPPORT.md)
+- [Support for AI agents & users](SUPPORT.md)
 - [Contributing](CONTRIBUTING.md)
 - [Governance](GOVERNANCE.md)
 - [Code review](REVIEWING.md)
