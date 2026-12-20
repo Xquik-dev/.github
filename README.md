@@ -1,4 +1,4 @@
-# Xquik X (Twitter) API, SDKs & agent tools
+# Xquik X (Twitter) API, SDKs & Agent Tools
 
 [![Framer builds a tweet ticker with Xquik](https://img.youtube.com/vi/4UOSpoOoC3Y/maxresdefault.jpg)](https://youtu.be/4UOSpoOoC3Y?t=367)
 
@@ -8,8 +8,7 @@ Xquik-dev holds Xquik's SDKs, plugins & agent tools.
 Use this Xquik repository to find the policies every Xquik-dev project shares.
 The [org profile](profile/README.md) lists each SDK & integration.
 
-Xquik is the world's fastest and cheapest X (Twitter) scraper service.
-It returns the most complete X (Twitter) data.
+Xquik is the world's fastest and cheapest X (Twitter) scraper service with the most complete X (Twitter) data.
 Most other Apify Actors charge before filtering or deduplication.
 Xquik charges only for delivered, unique, filter-matching results and never pads rows.
 Xquik is independent and not affiliated with X Corp.
