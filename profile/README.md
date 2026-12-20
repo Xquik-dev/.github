@@ -1,6 +1,7 @@
-# Xquik X (Twitter) API & Scraper Tools
+# Xquik X (Twitter) API, Scraper & MCP Tools
 
-[![Framer builds a tweet ticker with Xquik](https://img.youtube.com/vi/4UOSpoOoC3Y/maxresdefault.jpg)](https://youtu.be/4UOSpoOoC3Y?t=367)\
+[![Framer builds a tweet ticker with Xquik](https://img.youtube.com/vi/4UOSpoOoC3Y/maxresdefault.jpg)](https://youtu.be/4UOSpoOoC3Y?t=367)
+
 [Watch Framer build a tweet ticker with Xquik, from 6:07](https://youtu.be/4UOSpoOoC3Y?t=367).
 Xquik-dev holds Xquik's SDKs, plugins & agent tools.
 
@@ -149,6 +150,11 @@ Never log the key or put it in the report.
 MCP sets this header automatically.
 
 ## Questions
+
+### How does Xquik pricing compare to X (Twitter) API pricing?
+
+Xquik is a pay-as-you-go X (Twitter) API alternative for Twitter API workloads.
+See per-result rates in the [billing guide](https://docs.xquik.com/guides/billing) and [X API comparison](https://docs.xquik.com/alternatives/x-api).
 
 ### Do I need an X (Twitter) developer account?
 
