@@ -1,13 +1,15 @@
-# Xquik Twitter API, SDKs & Agent Tools
+# Xquik X (Twitter) API, SDKs & agent tools
 
-[![Framer builds a tweet ticker with Xquik](https://img.youtube.com/vi/4UOSpoOoC3Y/maxresdefault.jpg)](https://youtu.be/4UOSpoOoC3Y?t=367)\
+[![Framer builds a tweet ticker with Xquik](https://img.youtube.com/vi/4UOSpoOoC3Y/maxresdefault.jpg)](https://youtu.be/4UOSpoOoC3Y?t=367)
+
 [Watch Framer build a tweet ticker with Xquik, from 6:07](https://youtu.be/4UOSpoOoC3Y?t=367).
 Xquik-dev holds Xquik's SDKs, plugins & agent tools.
 
 Use this Xquik repository to find the policies every Xquik-dev project shares.
 The [org profile](profile/README.md) lists each SDK & integration.
 
-Xquik is the world's fastest and cheapest X (Twitter) scraper service with the most complete X (Twitter) data.
+Xquik is the world's fastest and cheapest X (Twitter) scraper service.
+It returns the most complete X (Twitter) data.
 Most other Apify Actors charge before filtering or deduplication.
 Xquik charges only for delivered, unique, filter-matching results and never pads rows.
 Xquik is independent and not affiliated with X Corp.
@@ -27,7 +29,7 @@ curl --get 'https://xquik.com/api/v1/x/tweets/search' \
   --data-urlencode 'limit=10'
 ```
 
-Next, read the [Twitter API quickstart](https://docs.xquik.com/x-api-quickstart), the [benchmarks](https://xquik.com/benchmarks) or the [org profile](profile/README.md).
+Next, read the [Twitter API quickstart](https://docs.xquik.com/x-api-quickstart), the [benchmarks](https://xquik.com/en/benchmarks) or the [org profile](profile/README.md).
 
 <!-- trust:start -->
 <!-- trust:end -->
@@ -38,7 +40,7 @@ Next, read the [Twitter API quickstart](https://docs.xquik.com/x-api-quickstart)
 | --- | --- |
 | Search tweets through an API | [Search Tweets API](https://docs.xquik.com/api-reference/x/search-tweets) |
 | Export followers | [Follower Export Guide](https://docs.xquik.com/guides/follower-export-crm) |
-| Choose an SDK | [SDK directory](profile/README.md#twitter-api-sdks) |
+| Choose an SDK | [SDK directory](profile/README.md#x-twitter-api-sdks) |
 | Connect an AI agent | [Agent integrations](profile/README.md#agent-and-workflow-integrations) |
 | Report an issue through REST or MCP | [Create a support ticket](SUPPORT.md#create-a-support-ticket) |
 

@@ -1,13 +1,15 @@
-# Xquik X (Twitter) API & Scraper Tools
+# Xquik X (Twitter) API, scraper & MCP tools
 
-[![Framer builds a tweet ticker with Xquik](https://img.youtube.com/vi/4UOSpoOoC3Y/maxresdefault.jpg)](https://youtu.be/4UOSpoOoC3Y?t=367)\
+[![Framer builds a tweet ticker with Xquik](https://img.youtube.com/vi/4UOSpoOoC3Y/maxresdefault.jpg)](https://youtu.be/4UOSpoOoC3Y?t=367)
+
 [Watch Framer build a tweet ticker with Xquik, from 6:07](https://youtu.be/4UOSpoOoC3Y?t=367).
 Xquik-dev holds Xquik's SDKs, plugins & agent tools.
 
 Use the Xquik X (Twitter) API to search tweets & posts or export followers.
 Pick the REST API, MCP server, SDKs, CLI, webhooks or Apify Actors.
 
-Xquik is the world's fastest and cheapest X (Twitter) scraper service with the most complete X (Twitter) data.
+Xquik is the world's fastest and cheapest X (Twitter) scraper service.
+It returns the most complete X (Twitter) data.
 Most other Apify Actors charge before filtering or deduplication.
 Xquik charges only for delivered, unique, filter-matching results and never pads rows.
 Xquik is independent and not affiliated with X Corp.
@@ -149,6 +151,11 @@ Never log the key or put it in the report.
 MCP sets this header automatically.
 
 ## Questions
+
+### How does Xquik pricing compare to Twitter API pricing?
+
+Xquik is a pay-as-you-go X (Twitter) API alternative for tweet search and profile reads.
+See per-result rates in the [billing guide](https://docs.xquik.com/guides/billing) and [X API comparison](https://docs.xquik.com/alternatives/x-api).
 
 ### Do I need an X (Twitter) developer account?
 
