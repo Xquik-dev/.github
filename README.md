@@ -18,7 +18,7 @@ Xquik is independent and not affiliated with X Corp.
 
 ## Start with the Twitter API
 
-Create an API key in the [Xquik dashboard](https://dashboard.xquik.com/en/account?tab=api-keys).
+Create an API key in the [Xquik dashboard](https://dashboard.xquik.com/en/api-keys).
 Then search tweets with 1 request.
 
 ```bash
@@ -62,8 +62,8 @@ Next, read the [Twitter API quickstart](https://docs.xquik.com/x-api-quickstart)
 
 ### Do I need an X (Twitter) developer account?
 
-No. Public reads need only an Xquik API key.
-Private reads & X (Twitter) account actions need a connected account.
+No. Public reads need only an Xquik API key, not an X (Twitter) API key.
+Posting, replying & private reads such as bookmarks need a connected X (Twitter) account.
 
 ### Which projects use these policies?
 
@@ -72,7 +72,7 @@ GitHub reads these defaults from this repository.
 
 ## More Xquik tools
 
-- [X (Twitter) scraper API & Twitter MCP server](https://github.com/Xquik-dev/x-twitter-scraper) with REST, MCP & Skill setup.
+- [X (Twitter) scraper API & Twitter MCP server](https://github.com/Xquik-dev/x-twitter-scraper) with REST & Skill setup.
 - [Twitter advanced search operators](https://github.com/Xquik-dev/x-twitter-advanced-search) with tested examples.
 - [Twitter API documentation](https://docs.xquik.com/api-reference/overview) for every REST route.
 
