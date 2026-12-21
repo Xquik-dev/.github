@@ -7,7 +7,7 @@ Xquik-dev holds Xquik's SDKs, plugins & agent tools.
 
 Use this Xquik repository to find the policies every Xquik-dev project shares.
 The [org profile](profile/README.md) lists each X (Twitter) data API SDK, MCP server & integration.
-Pay-as-you-go reads cost $0.00015 per result.
+Pay-as-you-go reads cost USD 0.00015 per result (USD 0.15 per 1,000), with Starter USD 20 (140,000 credits), Pro USD 99 (770,000 credits), and Business USD 199 (1.67M credits), and 0 credits on empty, failed, or filtered calls.
 
 Xquik is the world's fastest and cheapest X (Twitter) scraper service with the most complete X (Twitter) data.
 Most other Apify Actors charge before filtering or deduplication.
@@ -30,7 +30,7 @@ curl --get 'https://xquik.com/api/v1/x/tweets/search' \
   --data-urlencode 'limit=10'
 ```
 
-Next, read the [Twitter API quickstart](https://docs.xquik.com/x-api-quickstart), [Guest Wallets](https://docs.xquik.com/guides/guest-wallets), [MPP quickstart](https://docs.xquik.com/mpp/quickstart), [MCP guide](https://docs.xquik.com/mcp/overview), the [benchmarks](https://xquik.com/en/benchmarks) or the [org profile](profile/README.md).
+Next, read the [Twitter API quickstart](https://docs.xquik.com/x-api-quickstart), [Guest Wallets](https://docs.xquik.com/guides/guest-wallets) (for accountless search and timelines with a `uuidgen` UUID v4 `Idempotency-Key`), [MPP quickstart](https://docs.xquik.com/mpp/quickstart) (21 fixed-price GET routes only), [MCP guide](https://docs.xquik.com/mcp/overview) (`https://xquik.com/mcp`), the [benchmarks](https://xquik.com/en/benchmarks) or the [org profile](profile/README.md).
 
 <!-- trust:start -->
 <!-- trust:end -->
@@ -64,8 +64,8 @@ Next, read the [Twitter API quickstart](https://docs.xquik.com/x-api-quickstart)
 
 ### Do I need an X (Twitter) developer account?
 
-No. Public reads need only an Xquik API key, not an X (Twitter) API key.
-Posting, replying & private reads such as bookmarks need a connected X (Twitter) account.
+No. Public reads and monitors run on Xquik's own infrastructure with an Xquik API key or prepaid Guest Wallet, without an X account, X (Twitter) API key or X (Twitter) developer account.
+Connected X accounts serve only posting and write actions such as creating posts, replies, likes, reposts, bookmarks, follows, and direct messages.
 
 ### Which projects use these policies?
 
