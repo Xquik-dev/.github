@@ -22,7 +22,7 @@ The Xquik X Tweet Scraper read 170 tweets per second on 2026-10-15. That cost $0
 ## Start with the X (Twitter) API
 
 Create an API key in the [Xquik dashboard](https://dashboard.xquik.com/en/api-keys).
-Then run a tweet search for public tweets & posts with 1 request.
+Then search tweets & posts with 1 request to the tweet search API.
 
 ```bash
 curl --get 'https://xquik.com/api/v1/x/tweets/search' \
@@ -88,7 +88,7 @@ Install a typed X (Twitter) API client, the CLI or the Terraform provider.
 
 ## Agent and workflow integrations
 
-Connect Claude, Codex or Cursor to Xquik's X (Twitter) MCP server at `https://xquik.com/mcp`.
+Connect any MCP client to Xquik's X (Twitter) MCP server at `https://xquik.com/mcp`.
 Install the Xquik Skill with `npx skills add Xquik-dev/x-twitter-scraper`.
 
 | Repository | Integration |
@@ -153,13 +153,13 @@ MCP sets this header automatically.
 
 ### How does Xquik pricing compare to X (Twitter) API pricing?
 
-Xquik is a pay-as-you-go X (Twitter) API alternative for X (Twitter) workloads.
+Xquik is a pay-as-you-go X (Twitter) API alternative for Twitter API workloads.
 Compare X (Twitter) API cost in the [billing guide](https://docs.xquik.com/guides/billing) and [X API comparison](https://docs.xquik.com/alternatives/x-api).
 
 ### Do I need an X (Twitter) developer account?
 
 No. Public reads need only an Xquik API key, not an X (Twitter) API key.
-Posting, replying & other X (Twitter) write actions need a connected account.
+Posting, replying & private reads such as bookmarks need a connected X (Twitter) account.
 
 ### Is Xquik the official X API?
 
