@@ -1,4 +1,4 @@
-# Xquik X (Twitter) API, Scraper & MCP Tools
+# Xquik X (Twitter) API, scraper, and MCP tools
 
 [![Framer builds a tweet ticker with Xquik](https://img.youtube.com/vi/4UOSpoOoC3Y/maxresdefault.jpg)](https://youtu.be/4UOSpoOoC3Y?t=367)
 
@@ -27,7 +27,7 @@ Create an API key in the [Xquik dashboard](https://dashboard.xquik.com/en/api-ke
 Then search tweets & posts with 1 request to the tweet search API.
 
 ```bash
-curl --get 'https://xquik.com/api/v1/x/tweets/search' \
+curl -fsS --get 'https://xquik.com/api/v1/x/tweets/search' \
   --header "x-api-key: ${XQUIK_API_KEY}" \
   --data-urlencode 'q=from:NASA' \
   --data-urlencode 'limit=10'
@@ -124,14 +124,14 @@ Install the Xquik Skill with `npx skills add Xquik-dev/x-twitter-scraper`.
 
 ## Accountless access & remote MCP
 
-### Prepaid Guest Wallets
+### Prepaid guest wallets
 
 Run accountless tweet search (`GET /api/v1/x/tweets/search`), timelines, and eligible paid-read routes without an Xquik signup using prepaid [Guest Wallets](https://docs.xquik.com/guides/guest-wallets) funded from USD 10 to USD 250 at USD 0.00015 per result.
 Create a hosted checkout after explicit confirmation with a cryptographically random UUID v4 `Idempotency-Key` from `uuidgen`.
 
 ```bash
 idempotency_key=$(uuidgen | tr '[:upper:]' '[:lower:]')
-response=$(curl -sS -X POST https://xquik.com/api/v1/guest-wallets \
+response=$(curl -fsS -X POST https://xquik.com/api/v1/guest-wallets \
   -H "Content-Type: application/json" \
   -H "Idempotency-Key: $idempotency_key" \
   -d '{"amount_minor": 1000, "currency": "usd"}')
@@ -158,7 +158,9 @@ Read the [MCP guide](https://docs.xquik.com/mcp/overview) for client setup.
 ## X (Twitter) API pricing
 
 Xquik is the cheapest X (Twitter) data API and scraper service.
-Xquik charges only for delivered, unique, filter-matching results.
+Official X (Twitter) API pricing charges USD 0.005 per post read, or USD 5.00 per 1,000 posts, verified on 2026-12-21 on the [X (Twitter) pricing page](https://docs.x.com/x-api/getting-started/pricing).
+Xquik charges only for delivered, unique, filter-matching results at USD 0.00015 per result, or USD 0.15 per 1,000 results.
+On that date, a post read cost 33 times less on Xquik.
 Empty filtered searches, invalid inputs, and failed calls cost 0 credits.
 Xquik and marketplace listings carry no free tier.
 

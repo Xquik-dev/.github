@@ -94,9 +94,9 @@ The supported public package names are these.
 `x-twitter-scraper` also attaches its tarball to the GitHub release. Download the registry tarball and check it against that release.
 
 ```sh
-curl --fail --location --remote-name \
-  https://registry.npmjs.org/x-twitter-scraper/-/x-twitter-scraper-0.13.1.tgz
-gh release verify-asset v0.13.1 x-twitter-scraper-0.13.1.tgz \
+curl -fsS --location --remote-name \
+  https://registry.npmjs.org/x-twitter-scraper/-/x-twitter-scraper-0.22.0.tgz
+gh release verify-asset v0.22.0 x-twitter-scraper-0.22.0.tgz \
   --repo Xquik-dev/x-twitter-scraper-typescript
 ```
 
@@ -109,9 +109,9 @@ A local release has no PyPI attestation, so `pypi-attestations` finds none.
 `hermes-tweet` attaches its wheel and source archive to the GitHub release. Check the release assets against the digests PyPI lists.
 
 ```sh
-curl --fail --silent https://pypi.org/pypi/hermes-tweet/0.1.13/json \
+curl -fsS https://pypi.org/pypi/hermes-tweet/0.1.16/json \
   | jq -r '.urls[] | "\(.digests.sha256)  \(.filename)"' > SHA256SUMS
-gh release download v0.1.13 --repo Xquik-dev/hermes-tweet \
+gh release download v0.1.16 --repo Xquik-dev/hermes-tweet \
   --pattern 'hermes_tweet-*'
 shasum -a 256 --check SHA256SUMS
 ```
@@ -142,14 +142,14 @@ version=0.10.3
 artifact="x-twitter-scraper-$project-$version.jar"
 base="https://repo.maven.apache.org/maven2/com/xquik/api/x-twitter-scraper-$project/$version"
 
-curl --fail --location --remote-name "$base/$artifact"
-curl --fail --location --remote-name "$base/$artifact.asc"
+curl -fsS --location --remote-name "$base/$artifact"
+curl -fsS --location --remote-name "$base/$artifact.asc"
 ```
 
 Import the public key from this repository and verify the artifact.
 
 ```sh
-curl --fail --location --remote-name \
+curl -fsS --location --remote-name \
   https://raw.githubusercontent.com/Xquik-dev/.github/main/keys/xquik-maven-central.asc
 gpg --import xquik-maven-central.asc
 gpg --verify "$artifact.asc" "$artifact"
@@ -207,8 +207,8 @@ NuGet.org adds its own signature file to the package it serves. The 2 packages d
 For Go, the checksum database protects every download. Compare the source commit with the tag.
 
 ```sh
-go mod download -json github.com/Xquik-dev/x-twitter-scraper-go@v0.18.1
-gh api repos/Xquik-dev/x-twitter-scraper-go/commits/v0.18.1 --jq .sha
+go mod download -json github.com/Xquik-dev/x-twitter-scraper-go@v0.25.0
+gh api repos/Xquik-dev/x-twitter-scraper-go/commits/v0.25.0 --jq .sha
 ```
 
 `Origin.Hash` in the first answer must equal the commit in the second.
@@ -216,9 +216,9 @@ gh api repos/Xquik-dev/x-twitter-scraper-go/commits/v0.18.1 --jq .sha
 For PHP, Packagist serves the commit of the tag. Compare both.
 
 ```sh
-curl --fail --silent https://repo.packagist.org/p2/xquik/x-twitter-scraper.json \
+curl -fsS https://repo.packagist.org/p2/xquik/x-twitter-scraper.json \
   | jq -r '.packages["xquik/x-twitter-scraper"][0].source.reference'
-gh api repos/Xquik-dev/x-twitter-scraper-php/commits/v0.13.3 --jq .sha
+gh api repos/Xquik-dev/x-twitter-scraper-php/commits/v0.15.0 --jq .sha
 ```
 
 ## Verify Terraform checksums
