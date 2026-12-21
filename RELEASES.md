@@ -17,6 +17,8 @@ Give `GITHUB_TOKEN` no write access by default.
 
 Use OIDC trusted publishing for PyPI, npm, RubyGems, and NuGet.
 Only those publishing jobs may request an identity token.
+Limit repository secrets to Maven Central credentials, Terraform GPG keys, and Marketplace tokens.
+Give each publishing job only the secrets and permissions it needs.
 
 Maintainers can also run `bin/release-local` or the project's release script.
 Local releases have no workflow provenance.
