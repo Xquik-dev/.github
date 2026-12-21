@@ -5,7 +5,7 @@
 [Watch Framer build a tweet ticker with Xquik, from 6:07](https://youtu.be/4UOSpoOoC3Y?t=367).
 Xquik-dev holds Xquik's SDKs, plugins & agent tools.
 
-Use the Xquik X (Twitter) API to search tweets & posts or export followers.
+Use the Xquik X (Twitter) API to search tweets, scrape tweets & export followers.
 Pick the REST API, MCP server, SDKs, CLI, webhooks or Apify Actors.
 
 Xquik is the world's fastest and cheapest X (Twitter) scraper service with the most complete X (Twitter) data.
@@ -21,8 +21,8 @@ The Xquik X Tweet Scraper read 170 tweets per second on 2026-10-15. That cost $0
 
 ## Start with the X (Twitter) API
 
-Create an API key in the [Xquik dashboard](https://dashboard.xquik.com/en/account?tab=api-keys).
-Then search tweets & posts with 1 request.
+Create an API key in the [Xquik dashboard](https://dashboard.xquik.com/en/api-keys).
+Then run a tweet search for public tweets & posts with 1 request.
 
 ```bash
 curl --get 'https://xquik.com/api/v1/x/tweets/search' \
@@ -59,8 +59,8 @@ Checked on 2026-12-14. See each number with its date & source on [xquik.com/en/b
 | Search tweets by date | [Search Tweets by Date Guide](https://docs.xquik.com/guides/search-tweets-by-date) |
 | Find X (Twitter) advanced search operators | [Twitter advanced search operators](https://github.com/Xquik-dev/x-twitter-advanced-search) |
 | Export public follower lists | [Follower Export Guide](https://docs.xquik.com/guides/follower-export-crm) |
-| Monitor accounts or keywords | [Brand Monitoring Guide](https://docs.xquik.com/guides/brand-monitoring-workflow) |
-| Receive signed monitor events | [Webhook Guide](https://docs.xquik.com/webhooks/overview) |
+| Run an X (Twitter) monitor on accounts or keywords | [Brand Monitoring Guide](https://docs.xquik.com/guides/brand-monitoring-workflow) |
+| Receive signed X (Twitter) webhook events | [Webhook Guide](https://docs.xquik.com/webhooks/overview) |
 | Post or reply from an account | [Create Tweet API](https://docs.xquik.com/api-reference/x-write/create-tweet) |
 | Download X (Twitter) videos, GIFs & images | [X (Twitter) Video Downloader](https://xquik.com/en/twitter-video-downloader) |
 | Run X (Twitter) scrapers on Apify | [Xquik Apify Actors](https://apify.com/xquik) |
@@ -88,7 +88,7 @@ Install a typed X (Twitter) API client, the CLI or the Terraform provider.
 
 ## Agent and workflow integrations
 
-Connect any MCP client to the hosted Xquik server at `https://xquik.com/mcp`.
+Connect Claude, Codex or Cursor to Xquik's X (Twitter) MCP server at `https://xquik.com/mcp`.
 Install the Xquik Skill with `npx skills add Xquik-dev/x-twitter-scraper`.
 
 | Repository | Integration |
@@ -153,18 +153,18 @@ MCP sets this header automatically.
 
 ### How does Xquik pricing compare to X (Twitter) API pricing?
 
-Xquik is a pay-as-you-go X (Twitter) API alternative for Twitter API workloads.
-See per-result rates in the [billing guide](https://docs.xquik.com/guides/billing) and [X API comparison](https://docs.xquik.com/alternatives/x-api).
+Xquik is a pay-as-you-go X (Twitter) API alternative for X (Twitter) workloads.
+Compare X (Twitter) API cost in the [billing guide](https://docs.xquik.com/guides/billing) and [X API comparison](https://docs.xquik.com/alternatives/x-api).
 
 ### Do I need an X (Twitter) developer account?
 
-No. Public reads need only an Xquik API key.
-Private reads & X (Twitter) account actions need a connected account.
+No. Public reads need only an Xquik API key, not an X (Twitter) API key.
+Posting, replying & other X (Twitter) write actions need a connected account.
 
 ### Is Xquik the official X API?
 
-No. Xquik runs its own REST API.
-Its SDKs & integrations call that API, not the official X API.
+No. Xquik runs an independent X (Twitter) API alternative.
+Its SDKs & integrations call Xquik's REST API, not the official X API.
 
 ## Open source
 
