@@ -36,15 +36,17 @@ Maintained runtime code owns transport and safety behavior.
 
 Package managers own dependency resolution and installation.
 
-No project keeps a GitHub Actions workflow.
+Only approved package repositories may keep `.github/workflows/release.yml`.
+The [public contract](scripts/check-public-contract.ts) rejects all other GitHub Actions workflows.
 
-Maintainers run each project's checks and releases on their own machines.
+Maintainers run checks locally or on authorized runners.
 
 15 projects run `bin/check-local` before every merge. It posts the `xquik-local-checks` commit status on the exact commit, and branch protection requires that status.
 
 `tweetclaw` runs its own npm check scripts. `x-twitter-scraper` holds Skills and documentation, and has no build or test step.
 
-Releases run from `bin/release-local` or the project's own release script. [RELEASES.md](RELEASES.md) lists what each release provides.
+Local releases use `bin/release-local` or the project's release script.
+[RELEASES.md](RELEASES.md) lists what each release provides.
 
 ### Trust boundaries
 
@@ -122,7 +124,7 @@ Reverify them after any organization membership or authentication change.
 | Resource exhaustion | Bounded retries, capped delays, timeouts, and pagination controls | Large requested exports still consume caller resources |
 | Dependency compromise | Lock data, dependency audits, CodeQL in 13 projects, Dependabot in 4, and least privilege | Newly disclosed vulnerabilities need timely remediation |
 | Release machine compromise | Tokens in the macOS Keychain, required local checks on the exact commit, and registry digests compared before tagging | A stolen machine or token can publish until the token is revoked, and the sole maintainer remains an access-continuity risk |
-| Artifact substitution | Reproducible builds, registry digests compared before tagging, checksums, and the signatures RELEASES.md lists | New releases carry no build provenance, and some projects have only a registry signature |
+| Artifact substitution | Reproducible builds, registry digests compared before tagging, checksums, and the signatures RELEASES.md lists | Some releases provide only a registry signature |
 
 ## Secure design argument
 

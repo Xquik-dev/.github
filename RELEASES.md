@@ -10,17 +10,17 @@ Verify the signer identity, repository, artifact digest, and release tag.
 
 ## How releases are made
 
-A maintainer publishes each release from the maintainer's own machine.
+Approved package repositories may publish through GitHub Actions.
+Only `v*` tags and `workflow_dispatch` may start `release.yml`.
+Pin each action to a full commit SHA.
+Give `GITHUB_TOKEN` no write access by default.
 
-Most repositories have a `bin/release-local` script for that. It runs the checks, builds, uploads, tags, and creates the GitHub release.
+Use OIDC trusted publishing for PyPI, npm, RubyGems, and NuGet.
+Only those publishing jobs may request an identity token.
 
-No project publishes from a GitHub Actions workflow.
-
-`hermes-tweet`, `prefect-xquik`, and `xquik-haystack` have no PyPI trusted publisher. A maintainer's PyPI token is the only way they publish.
-
-So a release carries no workflow provenance. It has no SLSA provenance, no PyPI attestation, no RubyGems attestation, and no workflow signature.
-
-Older releases came from workflows and still carry that provenance. Do not require it for a newer release.
+Maintainers can also run `bin/release-local` or the project's release script.
+Local releases have no workflow provenance.
+Check the evidence for the version you install.
 
 ## Evidence status
 

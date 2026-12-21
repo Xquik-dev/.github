@@ -78,7 +78,27 @@ const PublicRepository = z.looseObject({
   topics: z.array(z.string()).optional(),
 });
 type PublicRepository = z.infer<typeof PublicRepository>;
-const WorkflowListing = z.array(z.looseObject({ name: z.string() }));
+const WorkflowListing = z.array(z.looseObject({ name: z.string(), type: z.string() }));
+const RELEASE_WORKFLOW_REPOSITORIES = new Set([
+  "hermes-tweet",
+  "n8n-nodes-xquik",
+  "paperclip-plugin-xquik",
+  "prefect-xquik",
+  "strapi-plugin-xquik",
+  "terraform-provider-x-twitter-scraper",
+  "tweetclaw",
+  "x-twitter-scraper",
+  "x-twitter-scraper-cli",
+  "x-twitter-scraper-csharp",
+  "x-twitter-scraper-java",
+  "x-twitter-scraper-kotlin",
+  "x-twitter-scraper-python",
+  "x-twitter-scraper-ruby",
+  "x-twitter-scraper-typescript",
+  "xquik-convex",
+  "xquik-haystack",
+  "xquik-vscode",
+]);
 const INDEPENDENCE_NOTICE =
   'Xquik is an independent third-party service. Not affiliated with X Corp. "Twitter" and "X" are trademarks of X Corp.';
 const REPOSITORY_DESCRIPTION_NOTICE = "Not affiliated with X Corp.";
@@ -100,7 +120,8 @@ const COMMUNITY_POLICY_REQUIREMENTS = new Map([
       "## Secure design argument",
       "## Common weakness countermeasures",
       "Pending changes do not count as default-branch evidence.",
-      "No project keeps a GitHub Actions workflow.",
+      "Only approved package repositories may keep `.github/workflows/release.yml`.",
+      "rejects all other GitHub Actions workflows.",
       "`xquik-local-checks`",
     ],
   ],
@@ -161,7 +182,9 @@ const COMMUNITY_POLICY_REQUIREMENTS = new Map([
       "## Verify GitHub release attestations",
       "## Verify SDK packages against their tags",
       "## Signing keys",
-      "So a release carries no workflow provenance.",
+      "Only `v*` tags and `workflow_dispatch` may start `release.yml`.",
+      "Pin each action to a full commit SHA.",
+      "Local releases have no workflow provenance.",
       "6965 E561 C0AC EE32 060A B961 D203 7E41 57E6 2A59",
       "0DC4 78C1 7474 B964 5C25 B46C 4900 C25E 8532 4F28",
       "Keep `version_tags_signed` Unmet",
@@ -435,19 +458,31 @@ function checkRepoDiscovery(repos: readonly PublicRepository[]) {
   }
 }
 
-// ASSURANCE.md says no project keeps a GitHub Actions workflow, so every public repository is checked.
-async function checkNoWorkflows(repos: readonly PublicRepository[]) {
+export function checkWorkflowListing(repo: string, listing: unknown) {
+  const entries = WorkflowListing.safeParse(listing);
+  if (!entries.success) throw new Error(`${repo} has an invalid .github/workflows listing.`);
+  const [workflow] = entries.data;
+  if (!workflow) return;
+  if (
+    entries.data.length === 1 &&
+    workflow.type === "file" &&
+    workflow.name === "release.yml" &&
+    RELEASE_WORKFLOW_REPOSITORIES.has(repo)
+  ) {
+    return;
+  }
+  const names = entries.data.map(({ name }) => name).join(", ");
+  throw new Error(`${repo} violates the workflow policy with ${names}.`);
+}
+
+async function checkWorkflows(repos: readonly PublicRepository[]) {
   await Promise.all(
     repos.map(async (repo) => {
       const url = contentUrl(repo, ".github/workflows");
       const response = await fetch(url, { headers: requestHeaders(url, "application/json") });
       if (response.status === 404) return;
       if (!response.ok) throw new Error(`${url} returned HTTP ${response.status}.`);
-      const entries = WorkflowListing.safeParse(await response.json());
-      const workflows = entries.success ? entries.data.map(({ name }) => name) : [".github/workflows"];
-      if (workflows.length > 0) {
-        throw new Error(`${repo.name} keeps GitHub Actions workflow files ${workflows.join(", ")}.`);
-      }
+      checkWorkflowListing(repo.name, await response.json());
     }),
   );
 }
@@ -513,39 +548,41 @@ async function checkIntegrationSurfaces(openApi: OpenApi, reposByName: ReadonlyM
   );
 }
 
-const [openApi, serverCard, profile, repos] = await Promise.all([
-  fetchJson(OPENAPI_URL).then((spec) => OpenApi.parse(spec)),
-  loadServerCard(),
-  readFile("profile/README.md", "utf8"),
-  listPublicRepos(),
-]);
-const reposByName = new Map(repos.map((repo) => [repo.name, repo]));
+if (import.meta.main) {
+  const [openApi, serverCard, profile, repos] = await Promise.all([
+    fetchJson(OPENAPI_URL).then((spec) => OpenApi.parse(spec)),
+    loadServerCard(),
+    readFile("profile/README.md", "utf8"),
+    listPublicRepos(),
+  ]);
+  const reposByName = new Map(repos.map((repo) => [repo.name, repo]));
 
-checkRepoDiscovery(repos);
-checkServerCard(serverCard);
+  checkRepoDiscovery(repos);
+  checkServerCard(serverCard);
 
-if (openApi.openapi !== "3.1.0") throw new Error("Public OpenAPI must use version 3.1.0.");
-for (const expected of [
-  "| REST API | Public operations in the OpenAPI 3.1 contract |",
-  "| MCP | 4 tools with a searchable operation catalog |",
-  "| MCP responses | JSON or text results. Binary downloads use REST |",
-]) {
-  if (!profile.includes(expected)) {
-    throw new Error(`profile/README.md is missing: ${expected}`);
+  if (openApi.openapi !== "3.1.0") throw new Error("Public OpenAPI must use version 3.1.0.");
+  for (const expected of [
+    "| REST API | Public operations in the OpenAPI 3.1 contract |",
+    "| MCP | 4 tools with a searchable operation catalog |",
+    "| MCP responses | JSON or text results. Binary downloads use REST |",
+  ]) {
+    if (!profile.includes(expected)) {
+      throw new Error(`profile/README.md is missing: ${expected}`);
+    }
   }
-}
-if (/126 operations|40\+ agents|118 operations through 2 tools/u.test(profile)) {
-  throw new Error("profile/README.md contains a stale public count.");
-}
+  if (/126 operations|40\+ agents|118 operations through 2 tools/u.test(profile)) {
+    throw new Error("profile/README.md contains a stale public count.");
+  }
 
-await Promise.all([
-  checkCommunityPolicies(),
-  checkNoWorkflows(repos),
-  checkOpenSsfInventory(),
-  checkIntegrationSurfaces(openApi, reposByName),
-  checkRepoReadmes(repos),
-]);
+  await Promise.all([
+    checkCommunityPolicies(),
+    checkWorkflows(repos),
+    checkOpenSsfInventory(),
+    checkIntegrationSurfaces(openApi, reposByName),
+    checkRepoReadmes(repos),
+  ]);
 
-process.stdout.write(
-  `Checked ${repos.length} public repositories and live OpenAPI/MCP discovery contracts.\n`,
-);
+  process.stdout.write(
+    `Checked ${repos.length} public repositories and live OpenAPI/MCP discovery contracts.\n`,
+  );
+}
