@@ -5,7 +5,8 @@
 [Watch Framer build a tweet ticker with Xquik, from 6:07](https://youtu.be/4UOSpoOoC3Y?t=367).
 Xquik-dev holds Xquik's SDKs, plugins & agent tools.
 
-Use the Xquik X (Twitter) API to search tweets, scrape tweets & export followers.
+Use the Xquik X (Twitter) data API to search tweets, scrape tweets & export followers.
+Pay-as-you-go reads cost $0.00015 per result.
 Pick the REST API, MCP server, SDKs, CLI, webhooks or Apify Actors.
 
 Xquik is the world's fastest and cheapest X (Twitter) scraper service with the most complete X (Twitter) data.
@@ -21,6 +22,7 @@ The Xquik X Tweet Scraper read 170 tweets per second on 2026-10-15. That cost $0
 
 ## Start with the X (Twitter) API
 
+Sign up at [dashboard.xquik.com/en/signup](https://dashboard.xquik.com/en/signup).
 Create an API key in the [Xquik dashboard](https://dashboard.xquik.com/en/api-keys).
 Then search tweets & posts with 1 request to the tweet search API.
 
@@ -31,7 +33,7 @@ curl --get 'https://xquik.com/api/v1/x/tweets/search' \
   --data-urlencode 'limit=10'
 ```
 
-Next, read the [X (Twitter) API quickstart](https://docs.xquik.com/x-api-quickstart), [MCP guide](https://docs.xquik.com/mcp/overview) or [API reference](https://docs.xquik.com/api-reference/overview).
+Next, read the [X (Twitter) API quickstart](https://docs.xquik.com/x-api-quickstart), [MCP guide](https://docs.xquik.com/mcp/overview), [Guest Wallets](https://docs.xquik.com/guides/guest-wallets), [MPP quickstart](https://docs.xquik.com/mpp/quickstart) or [API reference](https://docs.xquik.com/api-reference/overview).
 
 <!-- trust:start -->
 
@@ -113,9 +115,10 @@ Install the Xquik Skill with `npx skills add Xquik-dev/x-twitter-scraper`.
 | --- | --- |
 | REST API | Public operations in the OpenAPI 3.1 contract |
 | OpenAPI | 3.1.0 schema at [xquik.com/openapi.json](https://xquik.com/openapi.json) |
+| Agent indexes | [xquik.com/llms.txt](https://xquik.com/llms.txt) & [docs.xquik.com/llms.txt](https://docs.xquik.com/llms.txt) |
 | MCP | 4 tools with a searchable operation catalog |
 | MCP responses | JSON or text results. Binary downloads use REST |
-| Authentication | API keys or OAuth 2.1, depending on the client |
+| Authentication | API keys, OAuth 2.1, prepaid [Guest Wallets](https://docs.xquik.com/guides/guest-wallets) from $10, or per-call HTTP 402 [MPP](https://docs.xquik.com/mpp/quickstart) |
 | Webhooks | HMAC-SHA256 signed deliveries |
 
 ## Create a support ticket
@@ -153,8 +156,10 @@ MCP sets this header automatically.
 
 ### How does Xquik pricing compare to X (Twitter) API pricing?
 
-Xquik is a pay-as-you-go X (Twitter) API alternative for Twitter API workloads.
-Compare X (Twitter) API cost in the [billing guide](https://docs.xquik.com/guides/billing) and [X API comparison](https://docs.xquik.com/alternatives/x-api).
+Xquik is a pay-as-you-go X (Twitter) data API alternative for Twitter API workloads.
+Reads cost $0.00015 per delivered tweet, profile, or follower, with $10 minimum top-ups and monthly plans from $20.
+Prepaid [Guest Wallets](https://docs.xquik.com/guides/guest-wallets) and per-call HTTP 402 [MPP](https://docs.xquik.com/mpp/quickstart) provide accountless REST access.
+Compare X (Twitter) API cost in the [billing guide](https://docs.xquik.com/guides/billing), [billing dashboard](https://dashboard.xquik.com/en/billing), and [X API comparison](https://docs.xquik.com/alternatives/x-api).
 
 ### Do I need an X (Twitter) developer account?
 
