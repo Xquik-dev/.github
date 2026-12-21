@@ -6,7 +6,8 @@
 Xquik-dev holds Xquik's SDKs, plugins & agent tools.
 
 Use this Xquik repository to find the policies every Xquik-dev project shares.
-The [org profile](profile/README.md) lists each SDK & integration.
+The [org profile](profile/README.md) lists each X (Twitter) data API SDK, MCP server & integration.
+Pay-as-you-go reads cost $0.00015 per result.
 
 Xquik is the world's fastest and cheapest X (Twitter) scraper service with the most complete X (Twitter) data.
 Most other Apify Actors charge before filtering or deduplication.
@@ -18,6 +19,7 @@ Xquik is independent and not affiliated with X Corp.
 
 ## Start with the Twitter API
 
+Sign up at [dashboard.xquik.com/en/signup](https://dashboard.xquik.com/en/signup).
 Create an API key in the [Xquik dashboard](https://dashboard.xquik.com/en/api-keys).
 Then search tweets with 1 request.
 
@@ -28,7 +30,7 @@ curl --get 'https://xquik.com/api/v1/x/tweets/search' \
   --data-urlencode 'limit=10'
 ```
 
-Next, read the [Twitter API quickstart](https://docs.xquik.com/x-api-quickstart), the [benchmarks](https://xquik.com/en/benchmarks) or the [org profile](profile/README.md).
+Next, read the [Twitter API quickstart](https://docs.xquik.com/x-api-quickstart), [Guest Wallets](https://docs.xquik.com/guides/guest-wallets), [MPP quickstart](https://docs.xquik.com/mpp/quickstart), [MCP guide](https://docs.xquik.com/mcp/overview), the [benchmarks](https://xquik.com/en/benchmarks) or the [org profile](profile/README.md).
 
 <!-- trust:start -->
 <!-- trust:end -->
@@ -75,5 +77,6 @@ GitHub reads these defaults from this repository.
 - [X (Twitter) scraper API & Twitter MCP server](https://github.com/Xquik-dev/x-twitter-scraper) with REST & Skill setup.
 - [Twitter advanced search operators](https://github.com/Xquik-dev/x-twitter-advanced-search) with tested examples.
 - [Twitter API documentation](https://docs.xquik.com/api-reference/overview) for every REST route.
+- [Xquik docs](https://docs.xquik.com), [Xquik llms.txt](https://xquik.com/llms.txt) & [docs llms.txt](https://docs.xquik.com/llms.txt) for AI agents.
 
 Xquik is an independent third-party service. Not affiliated with X Corp. "Twitter" and "X" are trademarks of X Corp.

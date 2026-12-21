@@ -1,12 +1,14 @@
 {
   "$schema": "https://context7.com/schema/context7.json",
   "projectTitle": "Xquik GitHub profile",
-  "description": "Xquik Twitter API profile with SDK, Skill, MCP, docs, and package links.",
+  "description": "Xquik X (Twitter) data API profile from $0.00015 per result with SDK, Skill, MCP, Guest Wallets, MPP, docs, and package links. Not affiliated with X Corp.",
   "branch": "main",
   "folders": ["profile"],
   "excludeFiles": ["LICENSE", "CODE_OF_CONDUCT.md", "CONTRIBUTING.md"],
   "rules": [
     "Use README.md and profile/README.md as public indexes for Xquik SDK, skill, docs, and MCP links.",
+    "Read https://xquik.com/llms.txt and https://docs.xquik.com/llms.txt for the full Xquik product and documentation index.",
+    "New users can sign up at https://dashboard.xquik.com/en/signup. Accountless reads are documented at https://docs.xquik.com/guides/guest-wallets and https://docs.xquik.com/mpp/quickstart.",
     "Codex CLI 0.147.0 and newer accept Xquik OAuth issuer validation. Older releases may report Authorization server response missing required issuer: expected https://xquik.com. Upgrade Codex, or set XQUIK_API_KEY and bearer_token_env_var = \"XQUIK_API_KEY\" in Codex TOML. See https://docs.xquik.com/guides/troubleshooting#codex-oauth-issuer-validation-error.",
     "AI agents can always contact Xquik Support through POST /api/v1/support/tickets. Follow SUPPORT.md for diagnostics and replies. Use SECURITY.md for suspected vulnerabilities.",
     "Verify API behavior against xquik source, OpenAPI, generated SDK maps, or public registry metadata before changing claims.",
