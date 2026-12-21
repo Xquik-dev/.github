@@ -1,4 +1,4 @@
-# Xquik X (Twitter) API, SDKs & Agent Tools
+# Xquik X (Twitter) API, SDKs, and agent tools
 
 [![Framer builds a tweet ticker with Xquik](https://img.youtube.com/vi/4UOSpoOoC3Y/maxresdefault.jpg)](https://youtu.be/4UOSpoOoC3Y?t=367)
 
@@ -24,7 +24,7 @@ Create an API key in the [Xquik dashboard](https://dashboard.xquik.com/en/api-ke
 Then search tweets with 1 request.
 
 ```bash
-curl --get 'https://xquik.com/api/v1/x/tweets/search' \
+curl -fsS --get 'https://xquik.com/api/v1/x/tweets/search' \
   --header "x-api-key: ${XQUIK_API_KEY}" \
   --data-urlencode 'q=from:NASA' \
   --data-urlencode 'limit=10'
