@@ -222,7 +222,7 @@ Compare X (Twitter) API cost in the [billing guide](https://docs.xquik.com/guide
 
 ### Do I need an X (Twitter) developer account?
 
-No. Public reads and monitors run on Xquik's own infrastructure with an Xquik API key or prepaid Guest Wallet, without an X account or X (Twitter) developer account.
+No. Public reads and monitors run on Xquik's own infrastructure with an Xquik API key or prepaid Guest Wallet, without an X account, X (Twitter) API key or X (Twitter) developer account.
 Connected X accounts serve only posting and write actions such as creating posts, replies, likes, reposts, bookmarks, follows, and direct messages.
 
 ### Is Xquik the official X API?
