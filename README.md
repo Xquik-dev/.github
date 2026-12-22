@@ -3,15 +3,17 @@
 [![Framer builds a tweet ticker with Xquik](https://img.youtube.com/vi/4UOSpoOoC3Y/maxresdefault.jpg)](https://youtu.be/4UOSpoOoC3Y?t=367)
 
 [Watch Framer build a tweet ticker with Xquik, from 6:07](https://youtu.be/4UOSpoOoC3Y?t=367).
-Xquik-dev holds Xquik's SDKs, plugins & agent tools.
+Xquik-dev publishes [Xquik](https://xquik.com) SDKs, plugins, and agent tools, documented at [docs.xquik.com](https://docs.xquik.com).
 
 Use this Xquik repository to find the policies every Xquik-dev project shares.
-The [org profile](profile/README.md) lists each X (Twitter) data API SDK, MCP server & integration.
-Pay-as-you-go reads cost USD 0.00015 per result (USD 0.15 per 1,000), with Starter USD 20 (140,000 credits), Pro USD 99 (770,000 credits), and Business USD 199 (1.67M credits), and 0 credits on empty, failed, or filtered calls.
+The [org profile](profile/README.md) lists each X (Twitter) data API SDK, CLI, Apify Actor, MCP server, and integration.
+Pay-as-you-go reads cost USD 0.00015 per result (USD 0.15 per 1,000), with Starter USD 20 (140,000 credits), Pro USD 99 (770,000 credits), and Business USD 199 (1,670,000 credits), and 0 credits on empty, failed, or filtered calls.
 
 Xquik is the world's fastest and cheapest X (Twitter) scraper service with the most complete X (Twitter) data.
 Most other Apify Actors charge before filtering or deduplication.
 Xquik charges only for delivered, unique, filter-matching results and never pads rows.
+Public reads and search run on Xquik's own infrastructure without an X account or X (Twitter) developer account.
+Connected X accounts serve only posting and write actions.
 Xquik is independent and not affiliated with X Corp.
 
 <!-- trust:win:start -->
@@ -41,8 +43,10 @@ Next, read the [Twitter API quickstart](https://docs.xquik.com/x-api-quickstart)
 | --- | --- |
 | Search tweets through an API | [Search Tweets API](https://docs.xquik.com/api-reference/x/search-tweets) |
 | Export followers | [Follower Export Guide](https://docs.xquik.com/guides/follower-export-crm) |
-| Choose an SDK | [SDK directory](profile/README.md#x-twitter-api-sdks) |
-| Connect an AI agent | [Agent integrations](profile/README.md#agent-and-workflow-integrations) |
+| Choose an SDK or CLI | [SDK and CLI directory](profile/README.md#x-twitter-api-sdks-cli-and-terraform) |
+| Connect an AI agent | [Agent integrations](profile/README.md#ai-agent-plugins-mcp-and-workflow-integrations) |
+| Migrate from TwitterAPI.io (shut down 2026-12-19) | [TwitterAPI.io migration guide](https://docs.xquik.com/alternatives/twitterapi-io) |
+| Compare X (Twitter) API pricing | [Billing guide](https://docs.xquik.com/guides/billing) |
 | Report an issue through REST or MCP | [Create a support ticket](SUPPORT.md#create-a-support-ticket) |
 
 ## Project policies
@@ -77,6 +81,7 @@ GitHub reads these defaults from this repository.
 - [X (Twitter) scraper API & Twitter MCP server](https://github.com/Xquik-dev/x-twitter-scraper) with REST & Skill setup.
 - [Twitter advanced search operators](https://github.com/Xquik-dev/x-twitter-advanced-search) with tested examples.
 - [Twitter API documentation](https://docs.xquik.com/api-reference/overview) for every REST route.
-- [Xquik docs](https://docs.xquik.com), [Xquik llms.txt](https://xquik.com/llms.txt) & [docs llms.txt](https://docs.xquik.com/llms.txt) for AI agents.
+- [Xquik X (Twitter) API and scraper](https://xquik.com) and [Xquik documentation](https://docs.xquik.com).
+- [Xquik llms.txt](https://xquik.com/llms.txt) and [docs llms.txt](https://docs.xquik.com/llms.txt) for AI agents.
 
 Xquik is an independent third-party service. Not affiliated with X Corp. "Twitter" and "X" are trademarks of X Corp.
