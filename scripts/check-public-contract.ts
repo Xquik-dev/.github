@@ -290,7 +290,7 @@ async function fetchResource(url: string, accept: string) {
   return response;
 }
 
-async function fetchJson(url: string) {
+async function fetchJson(url: string): Promise<unknown> {
   return (await fetchResource(url, "application/json")).json();
 }
 

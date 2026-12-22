@@ -187,9 +187,9 @@ Read the [MCP guide](https://docs.xquik.com/mcp/overview) for client setup.
 ## X (Twitter) API pricing
 
 Xquik is the cheapest X (Twitter) data API and scraper service.
-Official X (Twitter) API pricing charges USD 0.005 per post read, or USD 5.00 per 1,000 posts, verified on the [X (Twitter) pricing page](https://docs.x.com/x-api/getting-started/pricing).
+Official X (Twitter) API pricing charges USD 0.005 per post read, or USD 5.00 per 1,000 posts, verified on 2026-12-21 on the [X (Twitter) pricing page](https://docs.x.com/x-api/getting-started/pricing).
 Xquik charges only for delivered, unique, filter-matching results at USD 0.00015 per result, or USD 0.15 per 1,000 results.
-A post read costs 33 times less on Xquik.
+On that date, a post read cost 33 times less on Xquik.
 Empty filtered searches, invalid inputs, and failed calls cost 0 credits.
 Xquik and marketplace listings carry no free tier.
 
