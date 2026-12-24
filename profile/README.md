@@ -131,7 +131,7 @@ Scraper Actors bill USD 0.00015 per delivered, unique, filter-matching row.
 | Profiles, followers, and user search | [X Profile Scraper](https://apify.com/xquik/x-profile-scraper), [X Follower Scraper](https://apify.com/xquik/x-follower-scraper), [X User Search Scraper](https://apify.com/xquik/x-user-search-scraper) | USD 0.00015 per profile |
 | Trends, lists, communities, and media | [X Trends Scraper](https://apify.com/xquik/x-trends-scraper), [X Community Scraper](https://apify.com/xquik/x-community-scraper), [X Media Downloader](https://apify.com/xquik/x-media-downloader) | USD 0.00015 per result |
 | AI tweet analysis | [Sentiment Analysis](https://apify.com/xquik/x-tweet-sentiment-analysis), [Brand Monitoring](https://apify.com/xquik/x-twitter-brand-monitoring), [Stock and Crypto Signals](https://apify.com/xquik/x-twitter-stock-crypto-signals) | USD 0.0003 per analyzed tweet |
-| Real-time 1-second monitors | [X Monitor](https://apify.com/xquik/x-twitter-monitor), [X to Discord Bot](https://apify.com/xquik/x-twitter-to-discord), [X Follower Tracker](https://apify.com/xquik/x-twitter-follower-tracker) | USD 0.0045 per monitor-hour |
+| Real-time monitors (check every second) | [X Monitor](https://apify.com/xquik/x-twitter-monitor), [X to Discord Bot](https://apify.com/xquik/x-twitter-to-discord), [X Follower Tracker](https://apify.com/xquik/x-twitter-follower-tracker) | USD 0.0045 per monitor-hour |
 
 Compare REST and Actor options in [Xquik vs Apify](https://docs.xquik.com/alternatives/apify).
 
@@ -199,11 +199,12 @@ Xquik and marketplace listings carry no free tier.
 | Starter plan | USD 20 a month for 140,000 credits | USD 0.143 per 1,000 | Saves 4% versus PAYG. Unused credits carry over. |
 | Pro plan | USD 99 a month for 770,000 credits | USD 0.129 per 1,000 | Saves 14% versus PAYG. Unused credits carry over. |
 | Business plan | USD 199 a month for 1,670,000 credits | USD 0.119 per 1,000 | Saves 20% versus PAYG. Unused credits carry over. |
-| Public reads | 1 credit per delivered result | USD 0.00015 PAYG | Tweets, profiles, followers, replies, and trends. Articles cost 5 credits. AI post analysis costs 2. |
+| Public reads | 1 credit per delivered result | USD 0.00015 PAYG | Tweets, profiles, followers, and replies. Articles cost 5 credits. AI post analysis costs 2. |
+| Trends (`GET /api/v1/x/trends`) | 1 credit per request | USD 0.00015 PAYG | Up to 50 trends per request. |
 | Standard writes and DMs | 10 credits per call | USD 0.0015 PAYG | Likes, reposts, follows, bookmarks, deletes, media uploads, and direct messages. |
 | Create post or reply | 30 credits text-only | USD 0.0045 PAYG | Adds 2 credits per started MB of media. |
-| Active 1-second monitor | 30 credits per active monitor-hour | USD 0.108 a day PAYG | Stored events and signed webhook deliveries included. |
-| Empty, failed, or filtered calls | 0 credits | USD 0 | Bad input, empty searches, and retries cost zero. |
+| Active monitor | 30 credits per active monitor-hour | USD 0.108 a day PAYG | Checks every second. Stored events and signed webhook deliveries included. |
+| Empty, failed, or filtered calls | 0 credits | USD 0 | Bad input, empty searches, and failed requests cost zero. |
 
 Compare live plans in the [billing guide](https://docs.xquik.com/guides/billing) or manage credits on [billing](https://dashboard.xquik.com/en/billing).
 
