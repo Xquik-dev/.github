@@ -11,7 +11,7 @@ Verify the signer identity, repository, artifact digest, and release tag.
 ## How releases are made
 
 Approved package repositories may publish through GitHub Actions.
-Only `v*` tags and `workflow_dispatch` may start `release.yml`.
+Only `v*` tags and `workflow_dispatch` may start the release workflow.
 Pin each action to a full commit SHA.
 Give `GITHUB_TOKEN` no write access by default.
 

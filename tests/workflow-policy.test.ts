@@ -4,7 +4,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import fc from "fast-check";
-import { checkWorkflowListing } from "../scripts/check-public-contract.ts";
+import { RELEASE_WORKFLOW_FILES, checkWorkflowListing } from "../scripts/check-public-contract.ts";
 import {
   NON_OPENSSF_PROJECT_NAMES,
   OPENSSF_PROJECT_NAMES,
@@ -13,6 +13,8 @@ import {
 } from "../scripts/public-projects.ts";
 
 const release = { name: "release.yml", type: "file" };
+const publish = { name: "publish.yml", type: "file" };
+const distinctReleaseWorkflows = [...new Set(RELEASE_WORKFLOW_FILES.values())];
 const withoutWorkflows = [
   ...SHARED_REPOSITORY_NAMES,
   ...REFERENCE_REPOSITORY_NAMES,
@@ -27,27 +29,46 @@ const approvedPackages = [...OPENSSF_PROJECT_NAMES, ...NON_OPENSSF_PROJECT_NAMES
 );
 const allRepositories = [...approvedPackages, ...withoutWorkflows];
 
-test("all 18 approved packages can keep release.yml", () => {
+function approvedWorkflow(repo: string) {
+  const name = RELEASE_WORKFLOW_FILES.get(repo);
+  assert.ok(name !== undefined, `Missing approved workflow mapping for ${repo}.`);
+  return { name, type: "file" };
+}
+
+test("all 18 approved packages can keep only their approved release workflow", () => {
   assert.equal(approvedPackages.length, 18);
-  for (const repo of approvedPackages) checkWorkflowListing(repo, [release]);
+  assert.equal(RELEASE_WORKFLOW_FILES.size, 18);
+  for (const repo of approvedPackages) {
+    const workflow = approvedWorkflow(repo);
+    checkWorkflowListing(repo, [workflow]);
+    for (const otherName of distinctReleaseWorkflows) {
+      if (otherName !== workflow.name) {
+        assert.throws(() => checkWorkflowListing(repo, [{ name: otherName, type: "file" }]));
+      }
+    }
+  }
 });
 
 test("every repository can omit workflows", () => {
   for (const repo of allRepositories) checkWorkflowListing(repo, []);
 });
 
-test("other repositories cannot keep even release.yml", () => {
+test("other repositories cannot keep any release workflow", () => {
   for (const repo of [...withoutWorkflows, "new-package"]) {
-    assert.throws(() => checkWorkflowListing(repo, [release]));
+    for (const name of distinctReleaseWorkflows) {
+      assert.throws(() => checkWorkflowListing(repo, [{ name, type: "file" }]));
+    }
   }
 });
 
-test("no repository can add another workflow alone or beside release.yml", () => {
+test("no repository can add another workflow alone or beside its approved workflow", () => {
   for (const repo of allRepositories) {
-    for (const name of ["ci.yml", "release.yaml", "Release.yml", "release.yml.bak"]) {
+    const allowed = RELEASE_WORKFLOW_FILES.get(repo);
+    const allowedEntry = allowed === undefined ? release : { name: allowed, type: "file" };
+    for (const name of ["ci.yml", "release.yaml", "Release.yml", "release.yml.bak", "publish.yaml"]) {
       const other = { name, type: "file" };
       assert.throws(() => checkWorkflowListing(repo, [other]));
-      assert.throws(() => checkWorkflowListing(repo, [release, other]));
+      assert.throws(() => checkWorkflowListing(repo, [allowedEntry, other]));
     }
   }
 });
@@ -55,11 +76,11 @@ test("no repository can add another workflow alone or beside release.yml", () =>
 test("the checker rejects malformed listings, directories, and symlinks", () => {
   for (const listing of [
     null,
-    release,
-    [{ name: "release.yml" }],
-    [release, release],
-    [{ ...release, type: "dir" }],
-    [{ ...release, type: "symlink" }],
+    publish,
+    [{ name: "publish.yml" }],
+    [publish, publish],
+    [{ ...publish, type: "dir" }],
+    [{ ...publish, type: "symlink" }],
   ]) {
     assert.throws(() => checkWorkflowListing("hermes-tweet", listing));
   }
@@ -68,8 +89,10 @@ test("the checker rejects malformed listings, directories, and symlinks", () => 
 test("the release exception requires an exact repository and filename", () => {
   fc.assert(
     fc.property(fc.string({ minLength: 1 }), (suffix) => {
-      assert.throws(() => checkWorkflowListing(`hermes-tweet${suffix}`, [release]));
-      assert.throws(() => checkWorkflowListing("hermes-tweet", [{ ...release, name: `release.yml${suffix}` }]));
+      assert.throws(() => checkWorkflowListing(`hermes-tweet${suffix}`, [publish]));
+      assert.throws(() => checkWorkflowListing("hermes-tweet", [{ ...publish, name: `publish.yml${suffix}` }]));
+      assert.throws(() => checkWorkflowListing(`prefect-xquik${suffix}`, [release]));
+      assert.throws(() => checkWorkflowListing("prefect-xquik", [{ ...release, name: `release.yml${suffix}` }]));
     }),
   );
 });
