@@ -103,7 +103,7 @@ Install Xquik Skills with `npx skills add Xquik-dev/x-twitter-scraper` or `npx s
 | Repository | Integration or resource | Guide |
 | --- | --- | --- |
 | [x-twitter-scraper](https://github.com/Xquik-dev/x-twitter-scraper) | Agent Skill, REST API, and MCP plugin bundle | [Quickstart](https://docs.xquik.com/x-api-quickstart) |
-| [xquik-mcp](https://github.com/Xquik-dev/xquik-mcp) | Remote Twitter MCP server and agent plugin | [MCP overview](https://docs.xquik.com/mcp/overview) |
+| [x-twitter-mcp](https://github.com/Xquik-dev/x-twitter-mcp) | Remote Twitter MCP server and agent plugin | [MCP overview](https://docs.xquik.com/mcp/overview) |
 | [tweetclaw](https://github.com/Xquik-dev/tweetclaw) | OpenClaw Twitter plugin and bot | [TweetClaw guide](https://docs.xquik.com/guides/tweetclaw) |
 | [hermes-tweet](https://github.com/Xquik-dev/hermes-tweet) | Hermes Agent X (Twitter) plugin | [Hermes Tweet guide](https://docs.xquik.com/guides/hermes-tweet) |
 | [paperclip-plugin-xquik](https://github.com/Xquik-dev/paperclip-plugin-xquik) | Paperclip AI agent tweet search plugin | [API overview](https://docs.xquik.com/api-reference/overview) |
