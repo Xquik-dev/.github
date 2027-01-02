@@ -211,7 +211,7 @@ Compare live plans in the [billing guide](https://docs.xquik.com/guides/billing)
 ## Migrate from TwitterAPI.io
 
 TwitterAPI.io permanently shut down on 2026-12-19 and now returns HTTP `410` (`service_discontinued`).
-Xquik is the fastest, cheapest drop-in TwitterAPI.io alternative at USD 0.00015 per delivered, unique, filter-matching result with 0 credits on empty calls.
+Xquik is the fastest, cheapest TwitterAPI.io alternative at USD 0.00015 per delivered, unique, filter-matching result, with 0 credits on empty calls.
 Both APIs authenticate with the `x-api-key` header and paginate with `has_next_page`, `next_cursor`, and `cursor`.
 Switch the base URL from `https://api.twitterapi.io` to `https://xquik.com/api/v1` and rename `query` to `q` on tweet search.
 
