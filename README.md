@@ -12,7 +12,7 @@ Pay-as-you-go reads cost USD 0.00015 per result, with Starter USD 20 (140,000 cr
 Xquik is the world's fastest and cheapest X (Twitter) scraper service with the most complete X (Twitter) data.
 Most other Apify Actors charge before filtering or deduplication.
 Xquik charges only for delivered, unique, filter-matching results and never pads rows.
-Public reads and search run on Xquik's own infrastructure without an X account or X (Twitter) developer account.
+Reads and search run on Xquik's own infrastructure without an X account or X (Twitter) developer account.
 Connected X accounts serve only posting and write actions.
 Xquik is independent and not affiliated with X Corp.
 
@@ -68,7 +68,7 @@ Next, read the [Twitter API quickstart](https://docs.xquik.com/x-api-quickstart)
 
 ### Do I need an X (Twitter) developer account?
 
-No. Public reads and monitors run on Xquik's own infrastructure with an Xquik API key or prepaid Guest Wallet, without an X account, X (Twitter) API key or X (Twitter) developer account.
+No. Reads and monitors run on Xquik's own infrastructure with an Xquik API key or prepaid Guest Wallet, without an X account, X (Twitter) API key or X (Twitter) developer account.
 Connected X accounts serve only posting and write actions such as creating posts, replies, likes, reposts, bookmarks, follows, and direct messages.
 
 ### Which projects use these policies?
