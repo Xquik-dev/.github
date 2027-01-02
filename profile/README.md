@@ -6,7 +6,7 @@
 Xquik-dev publishes [Xquik](https://xquik.com) SDKs, plugins, and AI agent tools, documented at [docs.xquik.com](https://docs.xquik.com).
 
 Use the [Xquik X (Twitter) data API](https://xquik.com) to search tweets and posts, scrape tweets, read Twitter timelines, monitor accounts, and export Twitter followers.
-Pay-as-you-go reads cost USD 0.00015 per result, or USD 0.15 per 1,000 results.
+Pay-as-you-go reads cost USD 0.00015 per result.
 Choose the REST API, remote MCP server, CLI, 8 official SDKs, Terraform provider, AI agent plugins, workflow integrations, signed webhooks, or 27 Apify Actors.
 
 Xquik is the world's fastest and cheapest X (Twitter) scraper service with the most complete X (Twitter) data.
@@ -18,7 +18,7 @@ Xquik is independent and not affiliated with X Corp.
 
 <!-- trust:win:start -->
 
-The Xquik X Tweet Scraper read 170 tweets per second on 2026-10-15. That cost $0.155 per 1,000. The fastest of 4 rival Actors read 12.5 per second. The cheapest cost $0.173 per 1,000. [Compare each run](https://xquik.com/en/benchmarks#benchmark-x-tweet-scraper). Most rival Actors charge before they filter or drop repeats. Xquik charges only for delivered, unique, filter-matching results.
+The Xquik X Tweet Scraper read 170 tweets per second on 2026-10-15. That cost $0.000155 per tweet. The fastest of 4 rival Actors read 12.5 per second. The cheapest cost $0.000173 per tweet. [Compare each run](https://xquik.com/en/benchmarks#benchmark-x-tweet-scraper). Most rival Actors charge before they filter or drop repeats. Xquik charges only for delivered, unique, filter-matching results.
 
 <!-- trust:win:end -->
 
@@ -187,18 +187,18 @@ Read the [MCP guide](https://docs.xquik.com/mcp/overview) for client setup.
 ## X (Twitter) API pricing
 
 Xquik is the cheapest X (Twitter) data API and scraper service.
-Official X (Twitter) API pricing charges USD 0.005 per post read, or USD 5.00 per 1,000 posts, verified on 2026-12-21 on the [X (Twitter) pricing page](https://docs.x.com/x-api/getting-started/pricing).
-Xquik charges only for delivered, unique, filter-matching results at USD 0.00015 per result, or USD 0.15 per 1,000 results.
+Official X (Twitter) API pricing charges USD 0.005 per post read, verified on 2026-12-21 on the [X (Twitter) pricing page](https://docs.x.com/x-api/getting-started/pricing).
+Xquik charges only for delivered, unique, filter-matching results at USD 0.00015 per result.
 On that date, a post read cost 33 times less on Xquik.
 Empty filtered searches, invalid inputs, and failed calls cost 0 credits.
 Xquik and marketplace listings carry no free tier.
 
 | Plan or operation | Price or credit cost | Effective rate | Notes |
 | --- | --- | --- | --- |
-| Pay-as-you-go (PAYG) top-up | USD 10 for 66,666 credits | USD 0.00015 per credit, or USD 0.15 per 1,000 | Credits never expire. |
-| Starter plan | USD 20 a month for 140,000 credits | USD 0.143 per 1,000 | Saves 4% versus PAYG. Unused credits carry over. |
-| Pro plan | USD 99 a month for 770,000 credits | USD 0.129 per 1,000 | Saves 14% versus PAYG. Unused credits carry over. |
-| Business plan | USD 199 a month for 1,670,000 credits | USD 0.119 per 1,000 | Saves 20% versus PAYG. Unused credits carry over. |
+| Pay-as-you-go (PAYG) top-up | USD 10 for 66,666 credits | USD 0.00015 per credit | Credits never expire. |
+| Starter plan | USD 20 a month for 140,000 credits | USD 0.000143 per result | Saves 4% versus PAYG. Unused credits carry over. |
+| Pro plan | USD 99 a month for 770,000 credits | USD 0.000129 per result | Saves 14% versus PAYG. Unused credits carry over. |
+| Business plan | USD 199 a month for 1,670,000 credits | USD 0.00012 per result | Saves 20% versus PAYG. Unused credits carry over. |
 | Public reads | 1 credit per delivered result | USD 0.00015 PAYG | Tweets, profiles, followers, replies, and trends. Articles cost 5 credits. AI post analysis costs 2. |
 | Standard writes and DMs | 10 credits per call | USD 0.0015 PAYG | Likes, reposts, follows, bookmarks, deletes, media uploads, and direct messages. |
 | Create post or reply | 30 credits text-only | USD 0.0045 PAYG | Adds 2 credits per started MB of media. |

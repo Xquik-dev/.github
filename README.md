@@ -7,7 +7,7 @@ Xquik-dev publishes [Xquik](https://xquik.com) SDKs, plugins, and agent tools, d
 
 Use this Xquik repository to find the policies every Xquik-dev project shares.
 The [org profile](profile/README.md) lists each X (Twitter) data API SDK, CLI, Apify Actor, MCP server, and integration.
-Pay-as-you-go reads cost USD 0.00015 per result (USD 0.15 per 1,000), with Starter USD 20 (140,000 credits), Pro USD 99 (770,000 credits), and Business USD 199 (1,670,000 credits), and 0 credits on empty, failed, or filtered calls.
+Pay-as-you-go reads cost USD 0.00015 per result, with Starter USD 20 (140,000 credits), Pro USD 99 (770,000 credits), and Business USD 199 (1,670,000 credits), and 0 credits on empty, failed, or filtered calls.
 
 Xquik is the world's fastest and cheapest X (Twitter) scraper service with the most complete X (Twitter) data.
 Most other Apify Actors charge before filtering or deduplication.
