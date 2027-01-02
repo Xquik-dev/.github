@@ -170,13 +170,38 @@ function typescript({
   };
 }
 
-test("an npm project with a release asset and an attestation passes all 5 checks", async () => {
+const typescriptWithAsset: Project = {
+  ...project("x-twitter-scraper-typescript"),
+  evidence: [...project("x-twitter-scraper-typescript").evidence, "npmAsset"],
+};
+
+test("an npm project with an attestation passes all 4 checks", async () => {
   const io = fakeIo(typescript());
   assert.equal(
     await verifyProject(project("x-twitter-scraper-typescript"), io),
+    "x-twitter-scraper-typescript v1.2.3 has 4 kinds of evidence.",
+  );
+  assert.deepEqual(io.commands, []);
+});
+
+test("an npm project with a release asset and an attestation passes all 5 checks", async () => {
+  const io = fakeIo(typescript());
+  assert.equal(
+    await verifyProject(typescriptWithAsset, io),
     "x-twitter-scraper-typescript v1.2.3 has 5 kinds of evidence.",
   );
   assert.deepEqual(io.commands, []);
+});
+
+test("a tarball that differs from the release asset fails", async () => {
+  const error = await verifyProject(typescriptWithAsset, fakeIo(typescript({ tarball: "other" }))).catch(
+    (caught: unknown) => caught,
+  );
+  assert.ok(error instanceof Error, "the verification passed");
+  assert.equal(
+    error.message,
+    'x-twitter-scraper-typescript v1.2.3 lacks "Release asset equals the npm tarball". x-twitter-scraper-1.2.3.tgz differs from the npm tarball.',
+  );
 });
 
 test("a scoped npm package is read by its encoded name", async () => {
@@ -189,7 +214,6 @@ test("a scoped npm package is read by its encoded name", async () => {
 });
 
 for (const [name, responses, options, message] of [
-  ["a tarball that differs from the release asset", typescript({ tarball: "other" }), {}, '"Release asset equals the npm tarball". x-twitter-scraper-1.2.3.tgz differs from the npm tarball.'],
   ["a manifest no registry key signed", typescript({ signed: manifest("x-twitter-scraper", "1.2.3", { dist: { integrity: "sha512-other", tarball: "https://registry.test/package.tgz" } }) }), {}, '"npm registry signature". no npm registry key signed the latest version.'],
   ["a release gh release verify did not pass for", typescript(), { attested: [] }, '"GitHub release attestation". gh release verify passed for no release of Xquik-dev/x-twitter-scraper-typescript in this run.'],
   ["an attestation of an older release", typescript(), { attested: [{ repo: "Xquik-dev/x-twitter-scraper-typescript", sha: TAG_SHA, tag: "v1.2.2" }] }, '"GitHub release attestation". gh release verify passed for v1.2.2, and the latest release tag is v1.2.3.'],
