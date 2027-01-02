@@ -1,4 +1,4 @@
-# Xquik X (Twitter) API, scraper, and MCP tools
+# Xquik Twitter API, X API, Twitter scraper, and Twitter MCP
 
 [![Framer builds a tweet ticker with Xquik](https://img.youtube.com/vi/4UOSpoOoC3Y/maxresdefault.jpg)](https://youtu.be/4UOSpoOoC3Y?t=367)
 
@@ -7,12 +7,12 @@ Xquik-dev publishes [Xquik](https://xquik.com) SDKs, plugins, and AI agent tools
 
 Use the [Xquik X (Twitter) data API](https://xquik.com) to search tweets and posts, scrape tweets, read Twitter timelines, monitor accounts, and export Twitter followers.
 Pay-as-you-go reads cost USD 0.00015 per result.
-Choose the REST API, remote MCP server, CLI, 8 official SDKs, Terraform provider, AI agent plugins, workflow integrations, signed webhooks, or 27 Apify Actors.
+Choose the REST API, remote MCP server, CLI, 8 official SDKs, Terraform provider, AI agent plugins, workflow integrations, signed webhooks, or 28 Apify Actors.
 
 Xquik is the world's fastest and cheapest X (Twitter) scraper service with the most complete X (Twitter) data.
 Most other Apify Actors charge before filtering or deduplication.
 Xquik charges only for delivered, unique, filter-matching results and never pads rows.
-Public reads and search run on Xquik's own infrastructure without an X account or X (Twitter) developer account.
+Reads and search run on Xquik's own infrastructure without an X account or X (Twitter) developer account.
 Connected X accounts serve only posting and write actions.
 Xquik is independent and not affiliated with X Corp.
 
@@ -64,7 +64,7 @@ Checked on 2026-12-21. See each number with its date and source on [xquik.com/en
 | Search tweets and posts through an API | [Search Tweets API](https://docs.xquik.com/api-reference/x/search-tweets) |
 | Search tweets by date | [Search Tweets by Date Guide](https://docs.xquik.com/guides/search-tweets-by-date) |
 | Find X (Twitter) advanced search operators | [Twitter advanced search operators](https://github.com/Xquik-dev/x-twitter-advanced-search) |
-| Export public follower lists | [Follower Export Guide](https://docs.xquik.com/guides/follower-export-crm) |
+| Export follower lists | [Follower Export Guide](https://docs.xquik.com/guides/follower-export-crm) |
 | Run an X (Twitter) monitor on accounts or keywords | [Brand Monitoring Guide](https://docs.xquik.com/guides/brand-monitoring-workflow) |
 | Receive signed X (Twitter) webhook events | [Webhook Guide](https://docs.xquik.com/webhooks/overview) |
 | Read regional and global Twitter trends | [X (Twitter) Trends API](https://docs.xquik.com/api-reference/x/trends) |
@@ -117,7 +117,7 @@ Install Xquik Skills with `npx skills add Xquik-dev/x-twitter-scraper` or `npx s
 | [xquik-raycast](https://github.com/Xquik-dev/xquik-raycast) | Raycast macOS extension for tweet search | [xquik.com](https://xquik.com) |
 | [x-api](https://github.com/Xquik-dev/x-api) | X (Twitter) API alternative and migration Skill | [X API alternative](https://docs.xquik.com/alternatives/x-api) |
 | [x-twitter-advanced-search](https://github.com/Xquik-dev/x-twitter-advanced-search) | Tested X (Twitter) advanced search operators | [Advanced search tool](https://xquik.com/en/twitter-advanced-search) |
-| [xquik-docs](https://github.com/Xquik-dev/xquik-docs) | Public X (Twitter) API documentation source | [docs.xquik.com](https://docs.xquik.com) |
+| [xquik-docs](https://github.com/Xquik-dev/xquik-docs) | X (Twitter) API documentation source | [docs.xquik.com](https://docs.xquik.com) |
 
 ## Apify Actors
 
@@ -199,7 +199,7 @@ Xquik and marketplace listings carry no free tier.
 | Starter plan | USD 20 a month for 140,000 credits | USD 0.000143 per result | Saves 4% versus PAYG. Unused credits carry over. |
 | Pro plan | USD 99 a month for 770,000 credits | USD 0.000129 per result | Saves 14% versus PAYG. Unused credits carry over. |
 | Business plan | USD 199 a month for 1,670,000 credits | USD 0.00012 per result | Saves 20% versus PAYG. Unused credits carry over. |
-| Public reads | 1 credit per delivered result | USD 0.00015 PAYG | Tweets, profiles, followers, replies, and trends. Articles cost 5 credits. AI post analysis costs 2. |
+| Reads | 1 credit per delivered result | USD 0.00015 PAYG | Tweets, profiles, followers, replies, and trends. Articles cost 5 credits. AI post analysis costs 2. |
 | Standard writes and DMs | 10 credits per call | USD 0.0015 PAYG | Likes, reposts, follows, bookmarks, deletes, media uploads, and direct messages. |
 | Create post or reply | 30 credits text-only | USD 0.0045 PAYG | Adds 2 credits per started MB of media. |
 | Active account or post monitor | 40 credits per active monitor-hour | USD 0.144 a day PAYG | Stored events and signed webhook deliveries included. |
@@ -235,7 +235,7 @@ Switch the base URL from `https://api.twitterapi.io` to `https://xquik.com/api/v
 | Followers | `GET /twitter/user/followers` | `GET /api/v1/x/users/{id}/followers` | Pass username or ID in the path |
 | Trends | `GET /twitter/trends` | `GET /api/v1/x/trends` | Pass `woeid`, `country`, or `location` |
 
-Public reads run on Xquik's own infrastructure with no X account, cookies, or caller-managed proxies.
+Reads run on Xquik's own infrastructure with no X account, cookies, or caller-managed proxies.
 Connected X accounts serve only posting and write actions.
 Read the [TwitterAPI.io migration guide](https://docs.xquik.com/alternatives/twitterapi-io) for every route mapping.
 
@@ -282,7 +282,7 @@ Compare X (Twitter) API cost in the [billing guide](https://docs.xquik.com/guide
 
 ### Do I need an X (Twitter) developer account?
 
-No. Public reads and monitors run on Xquik's own infrastructure with an Xquik API key or prepaid Guest Wallet, without an X account, X (Twitter) API key, or X (Twitter) developer account.
+No. Reads and monitors run on Xquik's own infrastructure with an Xquik API key or prepaid Guest Wallet, without an X account, X (Twitter) API key, or X (Twitter) developer account.
 Connected X accounts serve only posting and write actions such as creating posts, replies, likes, reposts, bookmarks, follows, and direct messages.
 
 ### Is Xquik the official X API?
