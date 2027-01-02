@@ -13,7 +13,7 @@ const SERVER_CARD_FIELDS = {
   name: "com.xquik/mcp",
   title: "X (Twitter) MCP Server by Xquik",
   description:
-    "Xquik is the world's fastest and cheapest X (Twitter) data API with the most complete X data.",
+    "Get X data from the cheapest X (Twitter) data API for tweets, profiles, followers, replies & trends.",
   websiteUrl: "https://docs.xquik.com/mcp/overview",
 };
 const MCP_REMOTE = z.looseObject({ url: z.literal("https://xquik.com/mcp") });
@@ -79,25 +79,25 @@ const PublicRepository = z.looseObject({
 });
 type PublicRepository = z.infer<typeof PublicRepository>;
 const WorkflowListing = z.array(z.looseObject({ name: z.string(), type: z.string() }));
-const RELEASE_WORKFLOW_REPOSITORIES = new Set([
-  "hermes-tweet",
-  "n8n-nodes-xquik",
-  "paperclip-plugin-xquik",
-  "prefect-xquik",
-  "strapi-plugin-xquik",
-  "terraform-provider-x-twitter-scraper",
-  "tweetclaw",
-  "x-twitter-scraper",
-  "x-twitter-scraper-cli",
-  "x-twitter-scraper-csharp",
-  "x-twitter-scraper-java",
-  "x-twitter-scraper-kotlin",
-  "x-twitter-scraper-python",
-  "x-twitter-scraper-ruby",
-  "x-twitter-scraper-typescript",
-  "xquik-convex",
-  "xquik-haystack",
-  "xquik-vscode",
+export const RELEASE_WORKFLOW_FILES = new Map([
+  ["hermes-tweet", "publish.yml"],
+  ["n8n-nodes-xquik", "publish.yml"],
+  ["paperclip-plugin-xquik", "publish.yml"],
+  ["prefect-xquik", "release.yml"],
+  ["strapi-plugin-xquik", "release.yml"],
+  ["terraform-provider-x-twitter-scraper", "release.yml"],
+  ["tweetclaw", "publish.yml"],
+  ["x-twitter-scraper", "publish.yml"],
+  ["x-twitter-scraper-cli", "release.yml"],
+  ["x-twitter-scraper-csharp", "publish-nuget.yml"],
+  ["x-twitter-scraper-java", "release.yml"],
+  ["x-twitter-scraper-kotlin", "release.yml"],
+  ["x-twitter-scraper-python", "publish-pypi.yml"],
+  ["x-twitter-scraper-ruby", "publish-gem.yml"],
+  ["x-twitter-scraper-typescript", "publish-npm.yml"],
+  ["xquik-convex", "release.yml"],
+  ["xquik-haystack", "release.yml"],
+  ["xquik-vscode", "release.yml"],
 ]);
 const INDEPENDENCE_NOTICE =
   'Xquik is an independent third-party service. Not affiliated with X Corp. "Twitter" and "X" are trademarks of X Corp.';
@@ -120,7 +120,7 @@ const COMMUNITY_POLICY_REQUIREMENTS = new Map([
       "## Secure design argument",
       "## Common weakness countermeasures",
       "Pending changes do not count as default-branch evidence.",
-      "Only approved package repositories may keep `.github/workflows/release.yml`.",
+      "Only approved package repositories may keep their approved GitHub Actions release workflow.",
       "rejects all other GitHub Actions workflows.",
       "`xquik-local-checks`",
     ],
@@ -182,7 +182,7 @@ const COMMUNITY_POLICY_REQUIREMENTS = new Map([
       "## Verify GitHub release attestations",
       "## Verify SDK packages against their tags",
       "## Signing keys",
-      "Only `v*` tags and `workflow_dispatch` may start `release.yml`.",
+      "Only `v*` tags and `workflow_dispatch` may start the release workflow.",
       "Pin each action to a full commit SHA.",
       "Local releases have no workflow provenance.",
       "6965 E561 C0AC EE32 060A B961 D203 7E41 57E6 2A59",
@@ -463,11 +463,12 @@ export function checkWorkflowListing(repo: string, listing: unknown) {
   if (!entries.success) throw new Error(`${repo} has an invalid .github/workflows listing.`);
   const [workflow] = entries.data;
   if (!workflow) return;
+  const expectedWorkflow = RELEASE_WORKFLOW_FILES.get(repo);
   if (
     entries.data.length === 1 &&
     workflow.type === "file" &&
-    workflow.name === "release.yml" &&
-    RELEASE_WORKFLOW_REPOSITORIES.has(repo)
+    expectedWorkflow !== undefined &&
+    workflow.name === expectedWorkflow
   ) {
     return;
   }
