@@ -18,9 +18,9 @@ const distinctReleaseWorkflows = [...new Set(RELEASE_WORKFLOW_FILES.values())];
 const withoutWorkflows = [
   ...SHARED_REPOSITORY_NAMES,
   ...REFERENCE_REPOSITORY_NAMES,
+  "x-twitter-mcp",
   "x-twitter-scraper-go",
   "x-twitter-scraper-php",
-  "xquik-mcp",
   "xquik-raycast",
   "xquik-supabase",
 ];

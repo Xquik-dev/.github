@@ -45,7 +45,7 @@ Assessment date: October 13, 2026.
 | `x-twitter-scraper-php` | Packagist `xquik/x-twitter-scraper` | Release tag on the default branch. Registry version equals the tag. Packagist source commit equals the tag |
 | `x-twitter-scraper-python` | PyPI `x-twitter-scraper` | Release tag on the default branch. Registry version equals the tag. GitHub release attestation |
 | `x-twitter-scraper-ruby` | RubyGems `x-twitter-scraper` | Release tag on the default branch. Registry version equals the tag. GitHub release attestation |
-| `x-twitter-scraper-typescript` | npm `x-twitter-scraper` | Release tag on the default branch. Registry version equals the tag. npm registry signature. Release asset equals the npm tarball. GitHub release attestation |
+| `x-twitter-scraper-typescript` | npm `x-twitter-scraper` | Release tag on the default branch. Registry version equals the tag. npm registry signature. GitHub release attestation |
 | `xquik-haystack` | PyPI `xquik-haystack` | Release tag on the default branch. Registry version equals the tag |
 
 Every row holds for the latest release of the project.
@@ -91,7 +91,9 @@ The supported public package names are these.
 - `x-developer`
 - `x-twitter-scraper`
 
-`x-twitter-scraper` also attaches its tarball to the GitHub release. Download the registry tarball and check it against that release.
+`x-twitter-scraper` also has an immutable GitHub release attestation. The section on GitHub release attestations shows the command.
+
+Releases through `v0.22.0` attached `x-twitter-scraper-<version>.tgz` to the GitHub release. Immutable releases `v0.23.0` and `v0.23.1` omitted that tarball asset. Future releases attach the tarball again. For releases with a tarball asset, download it from npm and verify it against the release.
 
 ```sh
 curl -fsS --location --remote-name \

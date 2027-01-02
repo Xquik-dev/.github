@@ -10,8 +10,8 @@ export const REFERENCE_REPOSITORY_NAMES = ["x-api", "x-twitter-advanced-search"]
 
 export const NON_OPENSSF_PROJECT_NAMES = [
   "strapi-plugin-xquik",
+  "x-twitter-mcp",
   "xquik-convex",
-  "xquik-mcp",
   "xquik-raycast",
   "xquik-supabase",
   "xquik-vscode",
