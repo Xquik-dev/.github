@@ -36,7 +36,7 @@ Maintained runtime code owns transport and safety behavior.
 
 Package managers own dependency resolution and installation.
 
-Only approved package repositories may keep `.github/workflows/release.yml`.
+Only approved package repositories may keep their approved GitHub Actions release workflow.
 The [public contract](scripts/check-public-contract.ts) rejects all other GitHub Actions workflows.
 
 Maintainers run checks locally or on authorized runners.

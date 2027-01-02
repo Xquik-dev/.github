@@ -103,7 +103,7 @@ Install Xquik Skills with `npx skills add Xquik-dev/x-twitter-scraper` or `npx s
 | Repository | Integration or resource | Guide |
 | --- | --- | --- |
 | [x-twitter-scraper](https://github.com/Xquik-dev/x-twitter-scraper) | Agent Skill, REST API, and MCP plugin bundle | [Quickstart](https://docs.xquik.com/x-api-quickstart) |
-| [xquik-mcp](https://github.com/Xquik-dev/xquik-mcp) | Remote Twitter MCP server and agent plugin | [MCP overview](https://docs.xquik.com/mcp/overview) |
+| [x-twitter-mcp](https://github.com/Xquik-dev/x-twitter-mcp) | Remote Twitter MCP server and agent plugin | [MCP overview](https://docs.xquik.com/mcp/overview) |
 | [tweetclaw](https://github.com/Xquik-dev/tweetclaw) | OpenClaw Twitter plugin and bot | [TweetClaw guide](https://docs.xquik.com/guides/tweetclaw) |
 | [hermes-tweet](https://github.com/Xquik-dev/hermes-tweet) | Hermes Agent X (Twitter) plugin | [Hermes Tweet guide](https://docs.xquik.com/guides/hermes-tweet) |
 | [paperclip-plugin-xquik](https://github.com/Xquik-dev/paperclip-plugin-xquik) | Paperclip AI agent tweet search plugin | [API overview](https://docs.xquik.com/api-reference/overview) |
@@ -202,7 +202,8 @@ Xquik and marketplace listings carry no free tier.
 | Public reads | 1 credit per delivered result | USD 0.00015 PAYG | Tweets, profiles, followers, replies, and trends. Articles cost 5 credits. AI post analysis costs 2. |
 | Standard writes and DMs | 10 credits per call | USD 0.0015 PAYG | Likes, reposts, follows, bookmarks, deletes, media uploads, and direct messages. |
 | Create post or reply | 30 credits text-only | USD 0.0045 PAYG | Adds 2 credits per started MB of media. |
-| Active 1-second monitor | 30 credits per active monitor-hour | USD 0.108 a day PAYG | Stored events and signed webhook deliveries included. |
+| Active account or post monitor | 40 credits per active monitor-hour | USD 0.144 a day PAYG | Stored events and signed webhook deliveries included. |
+| Active keyword monitor | 60 credits per active monitor-hour | USD 0.216 a day PAYG | Stored events and signed webhook deliveries included. |
 | Empty, failed, or filtered calls | 0 credits | USD 0 | Bad input, empty searches, and retries cost zero. |
 
 Compare live plans in the [billing guide](https://docs.xquik.com/guides/billing) or manage credits on [billing](https://dashboard.xquik.com/en/billing).
@@ -210,7 +211,7 @@ Compare live plans in the [billing guide](https://docs.xquik.com/guides/billing)
 ## Migrate from TwitterAPI.io
 
 TwitterAPI.io permanently shut down on 2026-12-19 and now returns HTTP `410` (`service_discontinued`).
-Xquik is the fastest, cheapest drop-in TwitterAPI.io alternative at USD 0.00015 per delivered, unique, filter-matching result with 0 credits on empty calls.
+Xquik is the fastest, cheapest TwitterAPI.io alternative at USD 0.00015 per delivered, unique, filter-matching result, with 0 credits on empty calls.
 Both APIs authenticate with the `x-api-key` header and paginate with `has_next_page`, `next_cursor`, and `cursor`.
 Switch the base URL from `https://api.twitterapi.io` to `https://xquik.com/api/v1` and rename `query` to `q` on tweet search.
 

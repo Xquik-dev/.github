@@ -70,7 +70,7 @@ export const PROJECTS = [
   },
   pypi("x-twitter-scraper-python", "x-twitter-scraper", "attestation"),
   { repo: "x-twitter-scraper-ruby", registry: "RubyGems", name: "x-twitter-scraper", evidence: ["tag", "version", "attestation"] },
-  npm("x-twitter-scraper-typescript", "x-twitter-scraper", "npmAsset", "attestation"),
+  npm("x-twitter-scraper-typescript", "x-twitter-scraper", "attestation"),
   pypi("xquik-haystack", "xquik-haystack"),
 ] as const satisfies readonly ProjectOf<string>[];
 
