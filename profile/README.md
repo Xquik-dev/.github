@@ -1,4 +1,4 @@
-# Xquik X (Twitter) API, scraper, and MCP tools
+# Xquik Twitter API, X API, Twitter scraper, and Twitter MCP
 
 [![Framer builds a tweet ticker with Xquik](https://img.youtube.com/vi/4UOSpoOoC3Y/maxresdefault.jpg)](https://youtu.be/4UOSpoOoC3Y?t=367)
 
@@ -7,7 +7,7 @@ Xquik-dev publishes [Xquik](https://xquik.com) SDKs, plugins, and AI agent tools
 
 Use the [Xquik X (Twitter) data API](https://xquik.com) to search tweets and posts, scrape tweets, read Twitter timelines, monitor accounts, and export Twitter followers.
 Pay-as-you-go reads cost USD 0.00015 per result.
-Choose the REST API, remote MCP server, CLI, 8 official SDKs, Terraform provider, AI agent plugins, workflow integrations, signed webhooks, or 27 Apify Actors.
+Choose the REST API, remote MCP server, CLI, 8 official SDKs, Terraform provider, AI agent plugins, workflow integrations, signed webhooks, or 28 Apify Actors.
 
 Xquik is the world's fastest and cheapest X (Twitter) scraper service with the most complete X (Twitter) data.
 Most other Apify Actors charge before filtering or deduplication.
